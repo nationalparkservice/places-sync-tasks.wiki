@@ -23,7 +23,7 @@
 	* 1783
 ###Look up the dataset in the sources table
 * Go to the `places_sync_tasks` table
-* Type into the SQL box `SELECT "connection", "field_primary_key" FROM places_sync_tasks WHERE "cartodb_id" = {source_id};`
+* Type into the SQL box `SELECT "connection", "field_primary_key" FROM nps.places_sync_sources WHERE "cartodb_id" = {source_id};`
 	* replace `source_id` with the id from the last step
 * look in the connection field for the URL to ArcGIS Online and the Layer
 ```
@@ -45,6 +45,6 @@
 * Look through the fields available and determine if there is another field that can be used as the Primary Key.
 	* In **worst case** the OBJECTID can be used
 * One a new primary key is identified, run the following query on the `places_sync_sources` table 
-	* `UPDATE places_sync_sources SET "field_primary_key" = "{new primary key}" WHERE "cartodb_id" = {source_id};`
+	* `UPDATE nps.places_sync_sources SET "field_primary_key" = "{new primary key}" WHERE "cartodb_id" = {source_id};`
 	* **BE CAREFUL** with this query, since it can over write the places_sync table (although it *is* backed up, so don't worry too much)
 ### REPEAT
